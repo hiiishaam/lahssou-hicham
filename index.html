@@ -55,11 +55,45 @@ nav.scrolled {
   background: rgba(10, 10, 10, 0.95);
 }
 
+/* LOGO MODERNISÉ */
 .logo {
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.logo-circle {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  transition: transform 0.4s ease;
+}
+
+.logo:hover .logo-circle {
+  transform: rotate(15deg) scale(1.08);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-name {
+  font-size: 1rem;
   font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+}
+
+.logo-role {
+  font-size: 0.65rem;
+  font-weight: 400;
   color: var(--accent-orange);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .nav-links {
@@ -587,6 +621,11 @@ footer {
   50% { transform: scale(1.02); }
 }
 
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 /* RESPONSIVE */
 @media (max-width: 968px) {
   .hero {
@@ -638,7 +677,40 @@ footer {
 
 <!-- NAVIGATION -->
 <nav id="navbar">
-  <div class="logo">LOGO</div>
+  <!-- LOGO MODERNISÉ EN CERCLE SVG -->
+  <a href="#home" class="logo">
+    <svg class="logo-circle" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cercle de fond foncé -->
+      <circle cx="22" cy="22" r="21" fill="#0f0f0f" stroke="#1f1f1f" stroke-width="1"/>
+      
+      <!-- Arc décoratif orange animé -->
+      <circle cx="22" cy="22" r="19" stroke="#ff6b35" stroke-width="1.5" 
+              stroke-dasharray="40 80" stroke-linecap="round" opacity="0.5">
+        <animateTransform attributeName="transform" type="rotate"
+          from="0 22 22" to="360 22 22" dur="8s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Point accent orange en haut à droite -->
+      <circle cx="34" cy="9" r="2.5" fill="#ff6b35"/>
+
+      <!-- Lettres LH stylisées -->
+      <!-- L -->
+      <text x="7" y="28" font-family="Poppins, sans-serif" font-weight="800" 
+            font-size="16" fill="#ffffff" letter-spacing="-1">L</text>
+      <!-- H -->
+      <text x="19" y="28" font-family="Poppins, sans-serif" font-weight="800" 
+            font-size="16" fill="#ff6b35" letter-spacing="-1">H</text>
+
+      <!-- Ligne décorative sous les initiales -->
+      <line x1="7" y1="30.5" x2="36" y2="30.5" stroke="#ff6b35" stroke-width="1" opacity="0.4"/>
+    </svg>
+
+    <div class="logo-text">
+      <span class="logo-name">Lahssou Hicham</span>
+      <span class="logo-role">Full Stack Engineer</span>
+    </div>
+  </a>
+
   <ul class="nav-links">
     <li><a href="#home" class="active">Home</a></li>
     <li><a href="#services">Services</a></li>
@@ -663,10 +735,12 @@ footer {
       <a href="https://behance.net" target="_blank">🎨</a>
     </div>
     
-    <div class="hero-buttons">
-      <a href="#contact" class="btn-primary">Hire Me</a>
-      <a href="#" class="btn-secondary">Download CV</a>
-    </div>
+<div class="hero-buttons">
+  <a href="#contact" class="btn-primary">Hire Me</a>
+  <a href="CV/LAHSSOU-HICHAM_CV.pdf" class="btn-secondary" target="_blank" download>
+    Download CV
+  </a>
+</div>
     
     <div class="hero-stats">
       <div class="stat-item">
@@ -936,7 +1010,6 @@ window.addEventListener('scroll', () => {
   let current = '';
   sections.forEach(section => {
     const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
     if (window.scrollY >= sectionTop - 200) {
       current = section.getAttribute('id');
     }
